@@ -10,7 +10,11 @@ function sayHello() {
 
 <template>
   <div>
-    <h1>{{ message }}</h1>
-    <button @click="sayHello">点我打招呼</button>
+    <nav>
+      <RouterLink to="/">首页</RouterLink> |
+      <RouterLink to="/about">关于我们</RouterLink>
+    </nav>
+
+    <RouterView />
   </div>
 </template>
