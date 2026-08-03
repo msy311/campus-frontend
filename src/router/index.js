@@ -26,6 +26,16 @@ const routes = [
         path: '/courses',
         name: 'courses',
         component: () => import('../views/CourseList.vue')
+    },
+    {
+        path: '/scores',
+        name: 'scores',
+        component: () => import('../views/ScoreView.vue')
+    },
+    {
+        path: '/my-enrollments',
+        name: 'my-enrollments',
+        component: () => import('../views/MyEnrollments.vue')
     }
     
 ]

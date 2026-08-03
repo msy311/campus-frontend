@@ -16,6 +16,8 @@ function sayHello() {
     <RouterLink to="/login">登录</RouterLink> |
     <RouterLink to="/register">注册</RouterLink>|
     <RouterLink to="/courses">课程</RouterLink> |
+    <RouterLink to="/scores">成绩</RouterLink> |
+    <RouterLink to="/my-enrollments">我的选课</RouterLink> |
    </nav>
 
     <RouterView />
