@@ -10,6 +10,7 @@ const form = ref({
   username: '',
   className: '默认班级',
 })
+const dialogVisible = ref(false)
 
 function submitForm() {
   alert(`你提交了：${form.value.name}（${form.value.username}）`)
@@ -37,4 +38,9 @@ function submitForm() {
         <el-button type="primary" @click="submitForm">提交</el-button>
       </el-form-item>
     </el-form>
+        <el-button type="success" @click="dialogVisible = true">打开对话框</el-button>
+
+    <el-dialog v-model="dialogVisible" title="提示">
+      <p>这是一个对话框的内容</p>
+    </el-dialog>
 </template>

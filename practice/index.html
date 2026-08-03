@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>计数器</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+    <div id="app">
+        <p>当前共有{{soudentCount}}名学生</p>
+        <p>平均分：{{avgGrade}}</p>
+        <h1>计数器</h1>
+        <p>当前数字：{{count}}</p>
+        <button @click="add">+1</button>
+        <button @click="minus">-1</button>
+        <p v-if="count>=10" style="color:red">数字超过警戒值</p>
+        <h2>学生管理</h2>
+        <p>
+            姓名:<input v-model="newName" placeholder="请输入姓名">
+            成绩:<input v-model="newGrade" placeholder="请输入成绩" type="number">
+            <button @click="addStudent">添加学生</address></button>
+        </p>
+        <ul>
+            <li v-for="stu in studentList" :key="stu.name">
+                {{stu.name}}——{{stu.grade}}分
+            </li>
+        </ul>
+    </div>
+    <script>
+        const app=Vue.createApp({
+            data(){
+                return{
+                    studentList: [
+                        { name: '张三', grade: 85 },
+                        { name: '李四', grade: 92 }
+                    ],
+                    count: 0
+                }
+            },
+            methods:{
+                add(){
+                    this.count++
+                },
+                minus(){
+                    this.count--
+                },
+                addStudent(){
+                    if(this.newName&&this.newGrade){
+                        this.studentList.push({
+                            name:this.newName,
+                            grade:Number(this.newGrade)
+                        })
+                        this.newName=''
+                        this.newGrade=''
+                    }
+                }
+            },
+            computed:{
+                soudentCount(){
+                    return this.studentList.length
+                },
+                avgGrade(){
+                    if(this.studentList.length===0){
+                        return 0;
+                    }
+                    let sum=0
+                    for(let stu of this.studentList){
+                        sum+=stu.grade
+                    }
+                    return (sum/this.studentList.length).toFixed(1)
+                }
+            }
+        })
+        app.mount('#app')
+    </script>
+</body>
+</html>

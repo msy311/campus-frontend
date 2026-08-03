@@ -1,0 +1,28 @@
+<template>
+  <div style="max-width: 800px; margin: 30px auto;">
+    <h2>课程列表</h2>
+    <el-table :data="courses" border style="width: 100%">
+      <el-table-column prop="id" label="ID" width="60" />
+      <el-table-column prop="name" label="课程名" />
+      <el-table-column prop="teacher" label="授课老师" />
+      <el-table-column prop="classroom" label="教室" />
+      <el-table-column prop="capacity" label="课容量" />
+      <el-table-column prop="enrolled" label="已选人数" />
+    </el-table>
+  </div>
+</template>
+
+<script setup>
+import { ref, onMounted } from 'vue'
+import request from '../utils/request'
+
+const courses = ref([])
+
+onMounted(() => {
+    request.get('/api/courses/all').then(data => {
+        courses.value = data
+    }).catch(() => {
+        alert('获取课程列表失败，请先登录')
+    })
+})
+</script>
