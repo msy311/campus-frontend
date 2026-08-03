@@ -8,6 +8,13 @@
       <el-table-column prop="classroom" label="教室" />
       <el-table-column prop="capacity" label="课容量" />
       <el-table-column prop="enrolled" label="已选人数" />
+      <el-table-column label="操作" width="100">
+        <template #default="scope">
+          <el-button size="small" type="primary" @click="handleEnroll(scope.row.id)">
+            选课
+          </el-button>
+        </template>
+      </el-table-column>
     </el-table>
   </div>
 </template>
@@ -19,10 +26,23 @@ import request from '../utils/request'
 const courses = ref([])
 
 onMounted(() => {
+    loadCourses()
+})
+
+function loadCourses() {
     request.get('/api/courses/all').then(data => {
         courses.value = data
     }).catch(() => {
         alert('获取课程列表失败，请先登录')
     })
-})
+}
+
+function handleEnroll(courseId) {
+    request.post('/api/enrollments/enroll', { courseId: courseId }).then(res => {
+        alert(res)
+        loadCourses()  // 刷新列表，已选人数会更新
+    }).catch(() => {
+        alert('选课失败')
+    })
+}
 </script>
