@@ -18,6 +18,8 @@ function sayHello() {
     <RouterLink to="/courses">课程</RouterLink> |
     <RouterLink to="/scores">成绩</RouterLink> |
     <RouterLink to="/my-enrollments">我的选课</RouterLink> |
+    <RouterLink to="/notices">公告</RouterLink> |
+    <RouterLink to="/admin">后台管理</RouterLink> |
    </nav>
 
     <RouterView />

@@ -2,16 +2,19 @@
   <div style="max-width: 800px; margin: 30px auto;">
     <h2>我的选课</h2>
     <el-table :data="enrollments" border style="width: 100%">
-      <el-table-column prop="courseId" label="课程ID" width="80" />
-      <el-table-column prop="enrollTime" label="选课时间" />
-      <el-table-column label="操作" width="100">
-        <template #default="scope">
-          <el-button size="small" type="danger" @click="handleDrop(scope.row.courseId)">
-            退课
-          </el-button>
-        </template>
-      </el-table-column>
-    </el-table>
+  <el-table-column prop="course_id" label="课程ID" width="80" />
+  <el-table-column prop="course_name" label="课程名" />
+  <el-table-column prop="course_teacher" label="授课老师" />
+  <el-table-column prop="course_classroom" label="教室" />
+  <el-table-column prop="enroll_time" label="选课时间" />
+  <el-table-column label="操作" width="100">
+    <template #default="scope">
+      <el-button size="small" type="danger" @click="handleDrop(scope.row.course_id)">
+        退课
+      </el-button>
+    </template>
+  </el-table-column>
+</el-table>
   </div>
 </template>
 
@@ -36,7 +39,7 @@ function loadEnrollments() {
 function handleDrop(courseId) {
     request.delete('/api/enrollments/drop/' + courseId).then(res => {
         alert(res)
-        loadEnrollments()  // 刷新列表
+        loadEnrollments()
     }).catch(() => {
         alert('退课失败')
     })

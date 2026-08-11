@@ -10,7 +10,20 @@
       <el-table-column prop="enrolled" label="已选人数" />
       <el-table-column label="操作" width="100">
         <template #default="scope">
-          <el-button size="small" type="primary" @click="handleEnroll(scope.row.id)">
+          <el-button
+            v-if="scope.row.isEnrolled"
+            size="small"
+            type="danger"
+            @click="handleDrop(scope.row.id)"
+          >
+            已选
+          </el-button>
+          <el-button
+            v-else
+            size="small"
+            type="primary"
+            @click="handleEnroll(scope.row.id)"
+          >
             选课
           </el-button>
         </template>
@@ -40,9 +53,18 @@ function loadCourses() {
 function handleEnroll(courseId) {
     request.post('/api/enrollments/enroll', { courseId: courseId }).then(res => {
         alert(res)
-        loadCourses()  // 刷新列表，已选人数会更新
+        loadCourses()
     }).catch(() => {
         alert('选课失败')
+    })
+}
+
+function handleDrop(courseId) {
+    request.delete('/api/enrollments/drop/' + courseId).then(res => {
+        alert(res)
+        loadCourses()
+    }).catch(() => {
+        alert('退课失败')
     })
 }
 </script>
